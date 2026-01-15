@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACA Sovereign - DPI Infrastructure</title>
+    <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+    <script>
+        // Initialize the Pi SDK (2026 Version)
+        Pi.init({ version: "2.0", sandbox: false });
+
+        async function handlePiPayment() {
+            try {
+                const paymentData = {
+                    amount: 3.14, 
+                    memo: "ACA Sovereign Infrastructure Access",
+                    metadata: { service: "DPI_ORACLE_01" }
+                };
+
+                // Triggers the Wallet Popup in the Pi Browser
+                await Pi.createPayment(paymentData, {
+                    onReadyForServerApproval: (id) => console.log("Approval ID:", id),
+                    onReadyForServerCompletion: (id, tx) => alert("Payment Success! TX: " + tx),
+                    onCancel: (id) => console.log("User cancelled"),
+                    onError: (error) => alert("Error: " + error.message),
+                });
+            } catch (err) {
+                alert("Please open this site inside the Pi Browser to use Pi Payments.");
+            }
+        }
+    </script>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; background: #f4f4f9; }
+        .card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: inline-block; }
+        .btn-pi { background: #ffa500; color: white; border: none; padding: 15px 30px; border-radius: 50px; font-size: 18px; cursor: pointer; font-weight: bold; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>ACA Sovereign & Tech</h1>
+        <p>Digital Public Infrastructure (DPI) for the Sovereign Economy.</p>
+        <hr>
+        <p>Unlock Premium Risk Oracle Reports</p>
+        <button class="btn-pi" onclick="handlePiPayment()">⚡ Pay with Pi</button>
+    </div>
+</body>
+</html>
